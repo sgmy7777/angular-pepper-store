@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-checkbox',
@@ -7,7 +7,10 @@ import { Component, Input } from '@angular/core';
   styleUrl: './checkbox.css',
 })
 export class Checkbox {
-  @Input() name: string = ""
-  @Input() value: string = ""
-  @Input() label: string = ""
+  @Input() name: string = "";
+  @Input() value: string = "";
+  @Input() label: string = "";
+  @Input() checked: boolean = false;
+
+  @Output() change = new EventEmitter<Event>();
 }

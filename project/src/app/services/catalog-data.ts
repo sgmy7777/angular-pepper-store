@@ -187,13 +187,33 @@ export class CatalogData {
 
   selectedProductTypes = signal<ProductType[]>([]);
 
+  searchedText = signal("");
+
   filteredData = computed(() => {
     const totalHeatLevels = Object.keys(HeatLevel).length;
     const totalProductTypes = Object.keys(ProductType).length;
 
+    const searchedText = this.searchedText().trim().toLowerCase();
+
     const filteredList = [...this.#data]
-      // Filter by name
-      .filter(() => true)
+      // Filter by text
+      .filter((p) => {
+        if (searchedText.length === 0) {
+          return true;
+        }
+
+        return (
+          p.id.toLowerCase().includes(searchedText) ||
+          p.name.toLowerCase().includes(searchedText) ||
+          p.description.toLowerCase().includes(searchedText) ||
+          p.image.toLowerCase().includes(searchedText) ||
+          p.price.currency.toLowerCase().includes(searchedText) ||
+          String(p.price.value).toLowerCase().includes(searchedText) ||
+          String(p.rating).toLowerCase().includes(searchedText) ||
+          p.heatLevel.toLowerCase().includes(searchedText) ||
+          p.type.toLowerCase().includes(searchedText)
+        );
+      })
       // Filter by type
       .filter((p) => {
         if (this.selectedProductTypes().length === 0 || this.selectedProductTypes().length === totalProductTypes) {

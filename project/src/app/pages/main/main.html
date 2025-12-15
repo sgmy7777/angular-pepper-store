@@ -4,20 +4,38 @@
       <fieldset class="flex flex-col gap-3 mb-6">
         <legend class="font-bold mb-3">Product Type</legend>
         @for (productType of productTypeFilterName; track productType[0]) {
-          <app-checkbox name="product-type" [value]="productType[0]" [label]="productType[1]" (change)="onProductTypeChange($event)" />
+          <app-checkbox
+            name="product-type"
+            [value]="productType[0]"
+            [label]="productType[1]"
+            [checked]="catalog.selectedProductTypes().includes(productType[0])"
+            (change)="onProductTypeChange($event)"
+          />
         }
       </fieldset>
       <fieldset class="flex flex-col gap-3">
         <legend class="font-bold mb-3">Agony Level</legend>
         @for (heatLevel of heatLevelFilterName; track heatLevel[0]) {
-          <app-checkbox name="agony-level" [value]="heatLevel[0]" [label]="heatLevel[1]" (change)="onHeatLevelChange($event)" />
+          <app-checkbox
+            name="agony-level"
+            [value]="heatLevel[0]"
+            [label]="heatLevel[1]"
+            [checked]="catalog.selectedHeatLevels().includes(heatLevel[0])"
+            (change)="onHeatLevelChange($event)"
+          />
         }
       </fieldset>
     </form>
   </aside>
   <section class="w-3/4">
     <form class="flex flex-row justify-between mb-4">
-      <input type="text" placeholder="Find your pain" class="bg-gray-100 bg-[url('/icons/search.svg')] bg-no-repeat bg-position-[calc(100%-12px-16px/2)_50%] border border-gray-200 rounded-full px-4 pr-[calc(12px+16px/2+16px)] py-1 appearance-none" />
+      <input
+        type="text"
+        placeholder="Find your pain"
+        class="bg-gray-100 bg-[url('/icons/search.svg')] bg-no-repeat bg-position-[calc(100%-12px-16px/2)_50%] border border-gray-200 rounded-full px-4 pr-[calc(12px+16px/2+16px)] py-1 appearance-none"
+        [value]="catalog.searchedText()"
+        (input)="onSearchedTextChange($event)"
+      />
 
       <div class="flex gap-2 items-center align-center">
         @for (direction of sortDirectionName; track direction[0]) {

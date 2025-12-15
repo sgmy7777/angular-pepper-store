@@ -13,14 +13,14 @@ import { HeatLevel, ProductType } from '../../types/product';
 export class Main {
   catalog = inject(CatalogData);
 
-  sortDirectionName = [
+  sortDirectionName: Array<[SortDirection, string]> = [
     [SortDirection.NEW, "New"],
     [SortDirection.PRICE_ASC, "Price Low"],
     [SortDirection.PRICE_DESC, "Price High"],
     [SortDirection.RATING, "Scoville Rating"],
   ];
 
-  productTypeFilterName = [
+  productTypeFilterName: Array<[ProductType, string]> = [
     [ProductType.CHILLY, "Whole Chillies"],
     [ProductType.SPICE, "Ground Spices"],
     [ProductType.SAUCE, "Scorching Sauces"],
@@ -28,12 +28,17 @@ export class Main {
     [ProductType.EXTRACT, "Infernal Extracts"],
   ];
 
-  heatLevelFilterName = [
+  heatLevelFilterName: Array<[HeatLevel, string]> = [
     [HeatLevel.LOWEST, "Warming Up"],
     [HeatLevel.MEDIUM, "Serious Heat"],
     [HeatLevel.HIGHER, "Ring of Fire"],
     [HeatLevel.HIGH, "Legal Weapon"],
   ];
+
+  onSearchedTextChange(evt: Event) {
+    const typedInput = evt.target as HTMLInputElement;
+    this.catalog.searchedText.set(typedInput.value);
+  }
 
   onSortDirectionChange(evt: Event) {
     const clickedInput = evt.target as HTMLInputElement;
