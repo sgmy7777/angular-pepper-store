@@ -187,13 +187,21 @@ export class CatalogData {
 
   selectedProductTypes = signal<ProductType[]>([]);
 
+  searchTerm = signal<string>('');
+
   filteredData = computed(() => {
     const totalHeatLevels = Object.keys(HeatLevel).length;
     const totalProductTypes = Object.keys(ProductType).length;
+    const search = this.searchTerm().toLowerCase().trim();
 
     const filteredList = [...this.#data]
       // Filter by name
-      .filter(() => true)
+      .filter((p) => {
+        if (!search) {
+          return true;
+        }
+        return p.name.toLowerCase().includes(search);
+      })
       // Filter by type
       .filter((p) => {
         if (this.selectedProductTypes().length === 0 || this.selectedProductTypes().length === totalProductTypes) {
