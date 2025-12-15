@@ -87,6 +87,98 @@ export class CatalogData {
       heatLevel: HeatLevel.LOWEST,
       type: ProductType.BLEND,
     },
+    {
+      id: "06",
+      name: "Carolina Reaper Inferno Flakes",
+      price: {
+        value: 9.99,
+        currency: "USD",
+      },
+      description: "Crumble your way into chaos",
+      image: "/products/pepper-06.png",
+      rating: 6,
+      heatLevel: HeatLevel.HIGHER,
+      type: ProductType.SPICE,
+    },
+    {
+      id: "07",
+      name: "Smoky Chipotle Temptation",
+      price: {
+        value: 7.25,
+        currency: "USD",
+      },
+      description: "Deep smoke, gentle burn, endless flavor",
+      image: "/products/pepper-07.png",
+      rating: 8,
+      heatLevel: HeatLevel.LOWEST,
+      type: ProductType.SAUCE,
+    },
+    {
+      id: "08",
+      name: "Dragon's Breath Chili Oil",
+      price: {
+        value: 11.50,
+        currency: "USD",
+      },
+      description: "Liquid fire that elevates everything",
+      image: "/products/pepper-08.png",
+      rating: 7,
+      heatLevel: HeatLevel.MEDIUM,
+      type: ProductType.EXTRACT,
+    },
+    {
+      id: "09",
+      name: "Jalapeño Paradise Pickles",
+      price: {
+        value: 5.99,
+        currency: "USD",
+      },
+      description: "Crisp, tangy, with just enough kick",
+      image: "/products/pepper-09.png",
+      rating: 9,
+      heatLevel: HeatLevel.LOWEST,
+      type: ProductType.CHILLY,
+    },
+    {
+      id: "10",
+      name: "Apocalypse Blend Seasoning",
+      price: {
+        value: 13.75,
+        currency: "USD",
+      },
+      description: "When ordinary spices aren't enough",
+      image: "/products/pepper-10.png",
+      rating: 6,
+      heatLevel: HeatLevel.HIGH,
+      type: ProductType.BLEND,
+    },
+    {
+      id: "11",
+      name: "Serrano Sunrise Hot Sauce",
+      price: {
+        value: 8.99,
+        currency: "USD",
+      },
+      description: "Bright, zesty, and dangerously drinkable",
+      image: "/products/pepper-11.png",
+      rating: 8,
+      heatLevel: HeatLevel.MEDIUM,
+      type: ProductType.SAUCE,
+    },
+    {
+      id: "12",
+      name: "Hell's Kitchen Pepper Medley",
+      price: {
+        value: 14.99,
+        currency: "USD",
+      },
+      description: "A symphony of heat in every pinch",
+      image: "/products/pepper-12.png",
+      rating: 7,
+      heatLevel: HeatLevel.HIGH,
+      type: ProductType.BLEND,
+    },
+
   ]
 
   sortDirection = signal(CatalogData.DEFAULT_SORT_DIRECTION)
