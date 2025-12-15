@@ -52,4 +52,9 @@ export class Main {
     const checkedProductType = clickedInput.value as ProductType;
     this.catalog.toggleSelectedProductType(checkedProductType);
   }
+
+  onSearchInput(evt: Event) {
+    const input = evt.target as HTMLInputElement;
+    this.catalog.searchTerm.set(input.value);
+  }
 }

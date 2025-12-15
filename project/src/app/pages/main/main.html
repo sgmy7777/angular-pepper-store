@@ -17,7 +17,7 @@
   </aside>
   <section class="w-3/4">
     <form class="flex flex-row justify-between mb-4">
-      <input type="text" placeholder="Find your pain" class="bg-gray-100 bg-[url('/icons/search.svg')] bg-no-repeat bg-position-[calc(100%-12px-16px/2)_50%] border border-gray-200 rounded-full px-4 pr-[calc(12px+16px/2+16px)] py-1 appearance-none" />
+      <input type="text" placeholder="Find your pain" class="bg-gray-100 bg-[url('/icons/search.svg')] bg-no-repeat bg-position-[calc(100%-12px-16px/2)_50%] border border-gray-200 rounded-full px-4 pr-[calc(12px+16px/2+16px)] py-1 appearance-none" (input)="onSearchInput($event)" />
 
       <div class="flex gap-2 items-center align-center">
         @for (direction of sortDirectionName; track direction[0]) {
